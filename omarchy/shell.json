@@ -84,7 +84,7 @@
       ],
       "tray": []
     },
-    "position": "top"
+    "position": "right"
   },
   "idle": {
     "lock": 300,
