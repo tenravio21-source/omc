@@ -17,6 +17,20 @@ return {
 		{ "<leader>Fo", "<cmd>FlutterOutlineToggle<CR>", desc = "Flutter Outline Toggle" },
 	},
 	config = function()
+		vim.api.nvim_create_autocmd("LspAttach", {
+			group = vim.api.nvim_create_augroup("FlutterNativeDocumentColor", { clear = true }),
+			callback = function(args)
+				local client = vim.lsp.get_client_by_id(args.data.client_id)
+				if
+					vim.bo[args.buf].filetype == "dart"
+					and client
+					and client:supports_method("textDocument/documentColor")
+				then
+					vim.lsp.document_color.enable(true, { bufnr = args.buf }, { style = "virtual" }) --
+				end
+			end,
+		})
+
 		require("flutter-tools").setup({
 			ui = {
 				border = "rounded",
@@ -37,13 +51,6 @@ return {
 				enabled = true,
 			},
 			lsp = {
-				color = {
-					enabled = true,
-					background = false,
-					foreground = false,
-					virtual_text = true,
-					virtual_text_str = "■",
-				},
 				settings = {
 					showTodos = true,
 					completeFunctionCalls = true,
