@@ -1,10 +1,71 @@
 # flow configuration
 # https://github.com/programmersd21/flow
+#
+# Every key below is optional. Values you delete fall back to the default shown.
+# Unknown keys produce a warning on stderr, never a crash.
 
-refresh   = "100ms"     # sampling interval (e.g. "100ms", "250ms", "1s")
-history   = 60       # seconds of sparkline history retained
-theme     = "default"
-unit      = "auto"     # auto | kb | mb | gb
-interface = "auto"     # auto or interface name (e.g. "eth0", "wlan0")
-no_color  = false
-bits      = false       # display throughput in bits/sec instead of bytes/sec
+# ─── core ───────────────────────────────────────────────────────────────
+refresh     = "100ms"      # sampling interval (e.g. "100ms", "250ms", "1s")
+history     = 60      # samples kept per ring (x4); the ring always retains at least 1h
+theme       = "tokyo-night"      # atelier | linear | nord | dracula | gruvbox | forest |
+                       # monochrome | catppuccin | tokyo-night | rose-pine | kanagawa |
+                       # ansi | one-dark | everforest | solarized | monokai | ayu | github
+unit        = "auto"      # auto | kb | mb | gb
+interface   = "auto"      # auto or an interface name (e.g. "eth0", "wlan0")
+no_color    = false     # disable all ANSI color
+bits        = false     # show bits/sec instead of bytes/sec
+no_anim     = false     # reduced motion: no launch sequence or pulse
+ping_target = ""     # legacy target; custom hosts enable probes
+
+# ─── ui ────────────────────────────────────────────────────────────────────
+[ui]
+view      = "hero"      # hero | compact | mini | tiny
+fps       = 60       # reserved; the animation clock is fixed
+animations = true     # false disables every transition
+launch_animation = true
+glyphs    = "auto"      # auto | braille | blocks | ascii
+gradient  = true     # false renders flat bands
+glow      = true     # reserved; shading is constant per height
+ripple    = true     # reserved; shading is constant per height
+digit_shading = false # off by default: flat big digits for a clean look
+mirrored  = true     # reserved; the waveform is always mirrored
+iec       = false     # reserved; unit conversion is fixed
+max_width = 100      # reserved; layout follows the terminal width
+
+# ─── graph ─────────────────────────────────────────────────────────────────
+[graph]
+window        = "60s"     # 60s | 5m | 15m | 1h | 24h   (also the w key)
+scale         = "auto"     # auto | linear | sqrt   (also the S key)
+fixed_max     = "100MB/s"     # reserved; the ceiling is automatic
+shared_scale  = false    # reserved; each half scales independently
+smoothing     = 0.35    # display EMA 0..1; raw data still feeds peaks/JSON
+peak_hold     = true    # accepted for compatibility; the peak value is shown in the hero caption
+gridlines     = true    # faint midpoint rule, visible where the wave has no fill (G key)
+floor         = "10KB/s"   # reserved; the floor is fixed
+
+# ─── latency ───────────────────────────────────────────────────────────────
+[latency]
+enabled = false     # true opts in to the default 1.1.1.1 target
+targets = []   # one line per target
+method  = "auto"      # auto | icmp | tcp  (auto falls back to TCP :443)
+
+# ─── storage ───────────────────────────────────────────────────────────────
+# Named "storage" rather than "history" because the flat key
+#   history = <int>
+# already exists and must keep working (it sets how many samples per ring
+# the UI keeps).
+[storage]
+enabled        = true    # false stops all writes
+retention_days = 90     # reserved; retained totals do not expire
+
+# ─── processes ─────────────────────────────────────────────────────────────
+[processes]
+resolve_dns = false    # reserved; reverse DNS is not implemented
+
+# ─── geoip (optional, local only) ──────────────────────────────────────────
+[geoip]
+db_path = ""    # reserved; local GeoIP lookup is not implemented
+
+# ─── export ────────────────────────────────────────────────────────────────
+[export]
+dir = ""      # snapshot directory; empty uses XDG pictures or CWD
